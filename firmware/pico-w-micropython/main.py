@@ -10,8 +10,8 @@ import time, struct
 # ---------- Settings ----------
 THRESHOLD  = 1000   # ppm: above this the bird tips over
 HYSTERESIS = 100    # ppm: it only stands up again below THRESHOLD - HYSTERESIS
-POS_UP     = 60     # servo position -100 .. +100 (same scale as the ESPHome configs) – adjust!
-POS_DOWN   = -60
+POS_UP     = 130    # servo position -100 .. +100 (same scale as the ESPHome configs) – adjust!
+POS_DOWN   = -80
 MOVE_TIME  = 1.5    # seconds per movement
 INTERVAL   = 5      # SCD30 measurement interval in seconds
 # ------------------------------
