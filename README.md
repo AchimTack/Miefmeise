@@ -194,3 +194,8 @@ Useful parameters:
 | `C_HOLES` | SCD30 mounting hole positions |
 | `P_*` / `E_*` | board positions and USB openings |
 | `H_*` | servo horn pocket in the bird |
+
+## Related projects
+
+- [co2narienvogel](https://github.com/netzbasteln/co2narienvogel) by netzbasteln – another take on
+  the CO2 canary idea.
