@@ -1,0 +1,23 @@
+# Home Assistant automation for miefmeise-esp32-ha-remote.yaml
+# Replace sensor.your_co2_sensor with your CO2 sensor and adjust the positions.
+alias: Miefmeise – move the bird
+mode: restart
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.your_co2_sensor
+    above: 1000
+    id: down
+  - trigger: numeric_state
+    entity_id: sensor.your_co2_sensor
+    below: 900
+    id: up
+  - trigger: homeassistant
+    event: start
+    id: start
+actions:
+  - action: number.set_value
+    target:
+      entity_id: number.miefmeise_remote_servo_position
+    data:
+      value: >-
+        {{ -60 if states('sensor.your_co2_sensor') | float(0) > 1000 else 60 }}

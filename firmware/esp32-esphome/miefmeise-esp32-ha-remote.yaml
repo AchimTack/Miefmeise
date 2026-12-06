@@ -1,0 +1,57 @@
+# Miefmeise – ESP32 variant WITHOUT its own sensor.
+# The servo is driven by Home Assistant, using any CO2 sensor you already have there
+# (see ha-automation-example.yaml). Wiring: servo signal -> GPIO13, red -> VIN (5 V), brown -> GND.
+
+esphome:
+  name: miefmeise-remote
+  friendly_name: Miefmeise Remote
+
+esp32:
+  board: esp32dev
+
+logger:
+
+api:
+  encryption:
+    key: !secret miefmeise_api_key
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: Miefmeise Fallback
+    password: !secret miefmeise_ap_password
+
+captive_portal:
+
+output:
+  - platform: ledc
+    id: servo_pwm
+    pin: GPIO13
+    frequency: 50 Hz
+
+# Full MG90S travel: 0.5 ms (-100) to 2.5 ms (+100)
+servo:
+  - id: bird_servo
+    output: servo_pwm
+    min_level: 2.5%
+    idle_level: 7.5%
+    max_level: 12.5%
+    transition_length: 1.5s
+    auto_detach_time: 0.5s
+
+number:
+  - platform: template
+    name: Servo position
+    min_value: -100
+    max_value: 100
+    step: 1
+    optimistic: true
+    initial_value: 0
+    set_action:
+      - servo.write:
+          id: bird_servo
+          level: !lambda "return x / 100.0;"
